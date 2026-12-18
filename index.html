@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyline Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="topbar">
+      <h1 class="logo">Skyline Weather</h1>
+      <div class="controls">
+        <div class="toggle" role="group" aria-label="Temperature unit">
+          <button id="btn-c" class="toggle-btn active" type="button">°C</button>
+          <button id="btn-f" class="toggle-btn" type="button">°F</button>
+        </div>
+        <div class="toggle" role="group" aria-label="Wind speed unit">
+          <button id="btn-kmh" class="toggle-btn active" type="button">km/h</button>
+          <button id="btn-mph" class="toggle-btn" type="button">mph</button>
+        </div>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <form id="search-form" class="search" autocomplete="off">
+      <input id="city-input" type="text" placeholder="Search for a city, e.g. Patna" aria-label="City name">
+      <button type="submit" class="btn primary">Search</button>
+      <button id="locate-btn" type="button" class="btn">📍 My location</button>
+    </form>
+
+    <!-- Recent searches -->
+    <div id="history" class="history" hidden>
+      <span class="small-label">Recent:</span>
+      <div id="history-list" class="chip-list"></div>
+      <button id="clear-history" type="button" class="link-btn">Clear</button>
+    </div>
+
+    <!-- Loading and error messages -->
+    <div id="loader" class="loader" hidden>
+      <div class="spinner"></div>
+      <p>Fetching weather…</p>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <!-- Empty state -->
+    <p id="empty" class="empty">Search for a city or use your location to see the weather.</p>
+
+    <!-- Main weather -->
+    <main id="weather" hidden>
+
+      <section class="current card">
+        <div class="current-top">
+          <div>
+            <h2 id="place" class="place"></h2>
+            <p id="datetime" class="muted"></p>
+          </div>
+          <button id="fav-btn" type="button" class="icon-btn" aria-label="Save city">☆</button>
+        </div>
+
+        <div class="current-main">
+          <div id="icon" class="big-icon" aria-hidden="true"></div>
+          <div>
+            <p id="temp" class="big-temp"></p>
+            <p id="condition" class="condition"></p>
+            <p id="feels" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Humidity</span><span id="humidity" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Wind</span><span id="wind" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Min / Max</span><span id="minmax" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Sunrise</span><span id="sunrise" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Sunset</span><span id="sunset" class="stat-value"></span></div>
+          <div class="stat"><span class="stat-label">Pressure</span><span id="pressure" class="stat-value"></span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title">Next 24 hours</h3>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title">5-day forecast</h3>
+        <div id="daily" class="daily"></div>
+      </section>
+    </main>
+
+    <!-- Favorite cities -->
+    <section id="favorites-section" class="card" hidden>
+      <h3 class="section-title">Saved cities</h3>
+      <div id="favorites" class="favorites"></div>
+    </section>
+
+    <footer class="footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
